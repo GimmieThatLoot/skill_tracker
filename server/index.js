@@ -1,9 +1,12 @@
 const express = require('express');
+const cors = require('cors'); // 1. Подключаем CORS
 const app = express();
 const PORT = 5000;
 
-app.get('/', (req, res) => {
-  res.send('Сервер SkillTracker запущен!');
+app.use(cors()); // 2. Разрешаем запросы со всех адресов
+
+app.get('/api/hello', (req, res) => {
+  res.json({ message: 'Привет от сервера SysGears!' });
 });
 
 app.listen(PORT, () => {
